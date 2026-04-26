@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İşine Gelirse Taksi</title>
+<style>
+  body {margin:0;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;background:#000;color:#fff;text-align:center;}
+  .hero {background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1502877338535-766e1452684a') center/cover no-repeat;padding:100px 20px;}
+  .hero h1 {font-size:28px;margin-bottom:10px;font-weight: bold;}
+  .hero p {font-size:16px;margin-bottom:20px;opacity: 0.9;}
+  .btn {display:block;margin:10px auto;padding:15px;font-size:18px;border:none;border-radius:10px;width:90%;max-width:400px;text-decoration:none;font-weight:bold;cursor:pointer;transition: transform 0.2s;}
+  .btn:active {transform: scale(0.98);}
+  .primary {background:#FFC107;color:#000;}
+  .whatsapp {background:#25D366;color:#fff;}
+  .section {padding:40px 20px;border-bottom: 1px solid #222;}
+  .steps div {margin:15px 0;font-size: 18px;}
+  .footer {padding:30px 20px;font-size:13px;color:#777;line-height: 1.5;}
+  .status {color: #FFC107; font-weight: bold;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>İstanbul’da En Hızlı Taksi</h1>
+  <p>Sizi en yakın lisanslı taksiyle buluşturuyoruz</p>
+  
+  <button class="btn primary" onclick="konumGonder()">📍 Konumumdan Taksi Çağır</button>
+  
+  <a class="btn whatsapp" href="https://wa.me/905469529052?text=Merhaba,%20taksi%20çağırmak%20istiyorum." target="_blank">WhatsApp'tan Yaz</a>
+  
+  <p class="status">⚡ Ortalama varış süresi: 3-5 dakika</p>
+</div>
+
+<div class="section">
+  <h2>Nasıl Çalışır?</h2>
+  <div class="steps">
+    <div>📍 Konumunu paylaş</div>
+    <div>📲 Talebin bize ulaşır</div>
+    <div>取得 Taksi sana gelir</div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Güvenli Hizmet</h2>
+  <p>✔️ <b>Lisanslı</b> ticari taksiler<br>✔️ Tüm <b>İstanbul</b> genelinde hizmet<br>✔️ 7/24 <b>Hızlı</b> yönlendirme</p>
+</div>
+
+<div class="footer">
+  <p>Önemli Bilgilendirme: Biz doğrudan yolcu taşımacılığı yapmıyoruz. Sadece sizi en yakın yasal taksiyle buluşturan aracı bir teknoloji hizmetiyiz.</p>
+</div>
+
+<script>
+function konumGonder() {
+  const telefon = "905469529052";
+  
+  if (navigator.geolocation) {
+    // Kullanıcıya bilgi ver
+    const btn = document.querySelector('.primary');
+    const originalText = btn.innerText;
+    btn.innerText = "Konum Alınıyor...";
+
+    navigator.geolocation.getCurrentPosition(function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      
+      // Google Haritalar linki oluşturma
+      const haritaLinki = "https://www.google.com/maps?q=" + lat + "," + lon;
+      const mesaj = "Merhaba, konumumdan taksi çağırmak istiyorum. Konumum: " + haritaLinki;
+      
+      const whatsappUrl = "https://wa.me/" + telefon + "?text=" + encodeURIComponent(mesaj);
+      
+      btn.innerText = originalText;
+      window.open(whatsappUrl, "_blank");
+    }, function(error) {
+      btn.innerText = originalText;
+      alert("Konum izni reddedildi veya alınamadı. Lütfen tarayıcı ayarlarından konuma izin verin.");
+    }, {
+      enableHighAccuracy: true
+    });
+  } else {
+    alert("Tarayıcınız konum özelliğini desteklemiyor.");
+  }
+}
+</script>
+
+</body>
+</html>
